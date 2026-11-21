@@ -1,0 +1,8 @@
+# Copy this file to local.properties (which is git-ignored and must never be committed)
+# and fill in your own values.
+
+sdk.dir=/path/to/your/Android/sdk
+
+# COINCAPAPI - get a free key at https://pro.coincap.io/signup
+COIN_API_KEY=your_api_key_here
+COIN_API_BASE_URL=the_base_url_here
