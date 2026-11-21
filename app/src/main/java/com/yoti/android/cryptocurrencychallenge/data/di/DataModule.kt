@@ -1,7 +1,7 @@
 package com.yoti.android.cryptocurrencychallenge.data.di
 
-import com.yoti.android.cryptocurrencychallenge.data.CAPCOIN_ENDPOINT_HOST
-import com.yoti.android.cryptocurrencychallenge.data.CoincapService
+import com.yoti.android.cryptocurrencychallenge.data.network.CAPCOIN_ENDPOINT_HOST
+import com.yoti.android.cryptocurrencychallenge.data.network.CoincapService
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

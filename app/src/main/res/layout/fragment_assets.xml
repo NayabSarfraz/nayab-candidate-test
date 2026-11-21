@@ -5,7 +5,7 @@
     android:id="@+id/assets"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".assets.AssetsFragment">
+    tools:context=".presentation.feature.assets.AssetsFragment">
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerViewAssets"

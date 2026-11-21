@@ -4,11 +4,11 @@
     android:id="@+id/container"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".HomeActivity">
+    tools:context=".presentation.HomeActivity">
 
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/fragmentContainerHome"
-        android:name="com.yoti.android.cryptocurrencychallenge.assets.AssetsFragment"
+        android:name="com.yoti.android.cryptocurrencychallenge.presentation.feature.assets.AssetsFragment"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 

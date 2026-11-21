@@ -1,4 +1,4 @@
-package com.yoti.android.cryptocurrencychallenge.data.model.markets
+package com.yoti.android.cryptocurrencychallenge.data.network.feature.markets
 
 
 import com.google.gson.annotations.SerializedName

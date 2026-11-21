@@ -1,7 +1,7 @@
-package com.yoti.android.cryptocurrencychallenge.data
+package com.yoti.android.cryptocurrencychallenge.data.network
 
-import com.yoti.android.cryptocurrencychallenge.data.model.assets.AssetsApiData
-import com.yoti.android.cryptocurrencychallenge.data.model.markets.MarketsApiData
+import com.yoti.android.cryptocurrencychallenge.data.network.feature.assets.AssetsApiData
+import com.yoti.android.cryptocurrencychallenge.data.network.feature.markets.MarketsApiData
 import retrofit2.http.GET
 
 const val CAPCOIN_ENDPOINT_HOST = "https://api.coincap.io/"

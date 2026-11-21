@@ -1,11 +1,11 @@
-package com.yoti.android.cryptocurrencychallenge.data.model.assets
+package com.yoti.android.cryptocurrencychallenge.data.network.feature.markets
 
 
 import com.google.gson.annotations.SerializedName
 
-data class AssetsApiData(
+data class MarketsApiData(
         @SerializedName("data")
-        val assetData: List<AssetData>?,
+        val marketData: List<MarketData>?,
         @SerializedName("timestamp")
         val timestamp: Long?
 )
