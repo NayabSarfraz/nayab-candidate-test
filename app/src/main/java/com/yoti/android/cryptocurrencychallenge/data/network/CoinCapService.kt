@@ -4,13 +4,11 @@ import com.yoti.android.cryptocurrencychallenge.data.network.feature.assets.Asse
 import com.yoti.android.cryptocurrencychallenge.data.network.feature.markets.MarketsApiData
 import retrofit2.http.GET
 
-const val CAPCOIN_ENDPOINT_HOST = "https://api.coincap.io/"
 
-interface CoincapService {
-
-    @GET("/v2/assets")
+interface CoinCapService {
+    @GET("assets")
     suspend fun getAssets(): AssetsApiData
 
-    @GET("/v2/markets")
+    @GET("markets")
     suspend fun getMarkets(): MarketsApiData
 }
