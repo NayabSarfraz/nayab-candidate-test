@@ -5,4 +5,11 @@
     <string name="rank_title">Rank</string>
     <string name="price_title">Price</string>
     <string name="date_title">Date</string>
+
+    <string name="error_rate_limited_message">The service is limiting requests right now. Wait a moment and try again.</string>
+    <string name="error_network_message">Can\'t reach the server. Check your connection and try again.</string>
+    <string name="error_client_message">We couldn\'t complete this request. Please try again later.</string>
+    <string name="error_server_message">The service is having problems right now. Please try again in a moment.</string>
+    <string name="error_unexpected_message">An unexpected error occurred. Please try again.</string>
+
 </resources>
