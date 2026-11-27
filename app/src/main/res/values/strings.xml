@@ -1,17 +1,27 @@
 <resources>
     <string name="app_name">Cryptocurrency Challenge</string>
-
+    <string name="assets_title">Crypto Assets</string>
     <string name="exchange_id_title">Exchange ID</string>
     <string name="rank_title">Rank</string>
     <string name="price_title">Price</string>
     <string name="date_title">Date</string>
+    <string name="updated_title">Updated</string>
     <string name="retry">Retry</string>
     <string name="error_generic">Something went wrong</string>
+    <string name="back">Back</string>
 
     <string name="error_rate_limited_message">The service is limiting requests right now. Wait a moment and try again.</string>
     <string name="error_network_message">Can\'t reach the server. Check your connection and try again.</string>
     <string name="error_client_message">We couldn\'t complete this request. Please try again later.</string>
     <string name="error_server_message">The service is having problems right now. Please try again in a moment.</string>
     <string name="error_unexpected_message">An unexpected error occurred. Please try again.</string>
+
+    <string name="markets_title">Markets</string>
+    <string name="markets_pricing_note">Pricing shown in USD</string>
+    <string name="markets_rank_value">#%1$s</string>
+    <string name="markets_top_market">Top market</string>
+    <string name="markets_section_title">Highest volume market, last 24 hours</string>
+    <string name="value_unavailable">—</string>
+    <string name="markets_empty_title">No markets found</string>
 
 </resources>

@@ -7,4 +7,8 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <!-- "Top market" badge -->
+    <color name="gold_container">#FFFFF1C2</color>
+    <color name="gold">#FFE8A800</color>
+    <color name="on_gold_container">#FF6B4E00</color>
 </resources>

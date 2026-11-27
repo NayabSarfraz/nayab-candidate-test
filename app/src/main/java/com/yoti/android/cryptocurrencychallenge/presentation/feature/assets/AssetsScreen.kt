@@ -6,8 +6,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import com.yoti.android.cryptocurrencychallenge.R
 import com.yoti.android.cryptocurrencychallenge.domain.feature.assets.model.Asset
+import com.yoti.android.cryptocurrencychallenge.presentation.components.AppToolbar
 import com.yoti.android.cryptocurrencychallenge.presentation.components.ErrorView
 
 
@@ -23,6 +26,7 @@ fun AssetsScreen(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
     ) {
+        AppToolbar(title = stringResource(R.string.assets_title))
         when (uiState) {
             AssetsUiState.Loading -> AssetsLoadingView()
 
