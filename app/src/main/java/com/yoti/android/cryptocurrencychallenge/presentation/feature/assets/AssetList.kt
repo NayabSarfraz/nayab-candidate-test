@@ -53,7 +53,7 @@ fun AssetListItem(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        SymbolAvatar(symbol = asset.symbol)
+        SymbolAvatar(symbolUrl = asset.symbolUrl)
         Text(
             text = asset.name,
             style = MaterialTheme.typography.titleMedium,
@@ -75,6 +75,6 @@ fun AssetListItem(
 private fun AssetListItemPreview() {
     MaterialTheme {
         AssetListItem(
-            asset = Asset(id = "bitcoin", name = "Bitcoin", symbol = "BTC"), onClick = {})
+            asset = Asset(id = "bitcoin", name = "Bitcoin", symbolUrl = "https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/128/color"), onClick = {})
     }
 }

@@ -11,13 +11,12 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import coil3.compose.SubcomposeAsyncImage
-import com.yoti.android.cryptocurrencychallenge.presentation.util.GENERIC_COIN_ICON_URL
-import com.yoti.android.cryptocurrencychallenge.presentation.util.symbolToUrl
+import com.yoti.android.cryptocurrencychallenge.data.util.GENERIC_COIN_ICON_URL
 
 /** Round logo of the coin with this [symbol]; coins without a logo get the generic coin icon. */
 @Composable
 fun SymbolAvatar(
-    symbol: String?,
+    symbolUrl: String,
     modifier: Modifier = Modifier,
     size: Dp = 40.dp
 ) {
@@ -26,7 +25,7 @@ fun SymbolAvatar(
         .clip(CircleShape)
         .background(MaterialTheme.colorScheme.surfaceVariant)
     SubcomposeAsyncImage(
-        model = symbolToUrl(symbol),
+        model = symbolUrl,
         contentDescription = null,
         error = { AsyncImage(model = GENERIC_COIN_ICON_URL, contentDescription = null) },
         modifier = shape

@@ -4,6 +4,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import com.yoti.android.cryptocurrencychallenge.testutil.PreviewIconUrlTest
 import com.yoti.android.cryptocurrencychallenge.testutil.bitcoin
 import org.junit.Rule
 import org.junit.Test
@@ -17,7 +18,7 @@ class AssetListItemTest {
     @Test
     fun anAssetWithoutASymbolStillShowsItsName() {
         compose.setContent {
-            MaterialTheme { AssetListItem(asset = bitcoin.copy(symbol = null), onClick = {}) }
+            MaterialTheme { AssetListItem(asset = bitcoin.copy(symbolUrl = PreviewIconUrlTest), onClick = {}) }
         }
 
         compose.onNodeWithText("Bitcoin").assertIsDisplayed()

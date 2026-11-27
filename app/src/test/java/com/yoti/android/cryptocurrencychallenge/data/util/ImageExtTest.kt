@@ -1,4 +1,4 @@
-package com.yoti.android.cryptocurrencychallenge.presentation.util
+package com.yoti.android.cryptocurrencychallenge.data.util
 
 import org.junit.Assert.assertEquals
 import org.junit.Test

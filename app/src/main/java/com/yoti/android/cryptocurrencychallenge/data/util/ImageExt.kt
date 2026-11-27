@@ -1,8 +1,7 @@
-package com.yoti.android.cryptocurrencychallenge.presentation.util
+package com.yoti.android.cryptocurrencychallenge.data.util
 
 
-private const val COIN_ICONS_URL =
-    "https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/128/color"
+private const val COIN_ICONS_URL = "https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/128/color"
 
 /** spothq's icon for cryptocurrencies that are missing logo. */
 const val GENERIC_COIN_ICON_URL = "$COIN_ICONS_URL/generic.png"

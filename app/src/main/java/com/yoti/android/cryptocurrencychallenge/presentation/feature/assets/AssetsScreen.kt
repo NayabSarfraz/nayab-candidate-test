@@ -26,7 +26,10 @@ fun AssetsScreen(
         when (uiState) {
             AssetsUiState.Loading -> AssetsLoadingView()
 
-            is AssetsUiState.Content -> AssetsList(assets = uiState.assets, onAssetClick = onAssetClick)
+            is AssetsUiState.Content -> AssetsList(
+                assets = uiState.assets,
+                onAssetClick = onAssetClick
+            )
 
             is AssetsUiState.Error -> ErrorView(
                 message = uiState.message,
@@ -38,11 +41,7 @@ fun AssetsScreen(
         }
     }
 }
-private val PreviewAssets = listOf(
-    Asset(id = "bitcoin", name = "Bitcoin", symbol = "BTC"),
-    Asset(id = "ethereum", name = "Ethereum", symbol = "ETH"),
-    Asset(id = "tether", name = "Tether USDt", symbol = "USDT")
-)
+
 
 @Preview(showBackground = true, heightDp = 800)
 @Composable

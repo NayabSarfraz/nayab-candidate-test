@@ -1,6 +1,8 @@
 package com.yoti.android.cryptocurrencychallenge.data.network.feature
 
 import com.yoti.android.cryptocurrencychallenge.data.network.feature.assets.toAsset
+import com.yoti.android.cryptocurrencychallenge.data.util.GENERIC_COIN_ICON_URL
+import com.yoti.android.cryptocurrencychallenge.testutil.PreviewIconUrlTest
 import com.yoti.android.cryptocurrencychallenge.testutil.assetDto
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -14,7 +16,7 @@ class AssetDtoMapperTest {
 
         assertEquals("bitcoin", asset?.id)
         assertEquals("Bitcoin", asset?.name)
-        assertEquals("BTC", asset?.symbol)
+        assertEquals(PreviewIconUrlTest, asset?.symbolUrl)
     }
 
     @Test
@@ -24,10 +26,10 @@ class AssetDtoMapperTest {
     fun `a missing name gives null`() = assertNull(assetDto(id = "a", name = null).toAsset())
 
     @Test
-    fun `a missing symbol still maps, the symbol is optional`() {
+    fun `a missing symbol maps to the generic icon`() {
         val asset = assetDto(id = "a", name = "A", symbol = null).toAsset()
 
         assertEquals("a", asset?.id)
-        assertNull(asset?.symbol)
+        assertEquals(GENERIC_COIN_ICON_URL, asset?.symbolUrl)
     }
 }
