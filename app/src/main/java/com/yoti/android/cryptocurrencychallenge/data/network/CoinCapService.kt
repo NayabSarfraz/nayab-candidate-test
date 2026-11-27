@@ -1,7 +1,7 @@
 package com.yoti.android.cryptocurrencychallenge.data.network
 
 import com.yoti.android.cryptocurrencychallenge.data.network.feature.assets.AssetsApiResponse
-import com.yoti.android.cryptocurrencychallenge.data.network.feature.markets.MarketsApiData
+import com.yoti.android.cryptocurrencychallenge.data.network.feature.markets.MarketsApiResponse
 import retrofit2.Response
 import retrofit2.http.GET
 import retrofit2.http.Query
@@ -14,5 +14,8 @@ interface CoinCapService {
     ): Response<AssetsApiResponse>
 
     @GET("markets")
-    suspend fun getMarkets(): MarketsApiData
+    suspend fun getMarkets(
+        @Query("baseId") baseId: String,
+        @Query("limit") limit: Int
+    ): Response<MarketsApiResponse>
 }
