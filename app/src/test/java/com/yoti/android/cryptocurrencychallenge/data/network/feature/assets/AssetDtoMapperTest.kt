@@ -1,6 +1,5 @@
-package com.yoti.android.cryptocurrencychallenge.data.network.feature
+package com.yoti.android.cryptocurrencychallenge.data.network.feature.assets
 
-import com.yoti.android.cryptocurrencychallenge.data.network.feature.assets.toAsset
 import com.yoti.android.cryptocurrencychallenge.data.util.GENERIC_COIN_ICON_URL
 import com.yoti.android.cryptocurrencychallenge.testutil.PreviewIconUrlTest
 import com.yoti.android.cryptocurrencychallenge.testutil.assetDto

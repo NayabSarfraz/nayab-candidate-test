@@ -1,6 +1,7 @@
 package com.yoti.android.cryptocurrencychallenge
 
 import com.yoti.android.cryptocurrencychallenge.domain.feature.assets.model.Asset
+import com.yoti.android.cryptocurrencychallenge.domain.feature.market.model.Market
 import com.yoti.android.cryptocurrencychallenge.domain.repository.CoinRepository
 import java.util.concurrent.CopyOnWriteArrayList
 import javax.inject.Inject
@@ -24,5 +25,8 @@ class FakeCoinRepository @Inject constructor() : CoinRepository {
         assetsRequests += limit
         return assetsError?.let { Result.failure(it) } ?: Result.success(assets)
     }
+
+    override suspend fun getMarkets(baseId: String, limit: Int): Result<List<Market>> =
+        Result.success(emptyList())
 
 }

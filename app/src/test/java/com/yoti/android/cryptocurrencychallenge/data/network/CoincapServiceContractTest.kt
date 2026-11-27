@@ -2,6 +2,7 @@ package com.yoti.android.cryptocurrencychallenge.data.network
 
 import com.yoti.android.cryptocurrencychallenge.data.di.DataModule
 import com.yoti.android.cryptocurrencychallenge.data.network.feature.assets.toAsset
+import com.yoti.android.cryptocurrencychallenge.data.network.feature.markets.toMarket
 import com.yoti.android.cryptocurrencychallenge.domain.util.AppError
 import kotlinx.coroutines.runBlocking
 import okhttp3.mockwebserver.MockResponse
@@ -43,6 +44,15 @@ class CoincapServiceContractTest {
     }
 
     @Test
+    fun `markets request has the path, base id and limit`() = runBlocking {
+        server.enqueue(json("""{"data":[],"timestamp":1}"""))
+
+        service.getMarkets(baseId = "bitcoin", limit = 100)
+
+        assertEquals("/v3/markets?baseId=bitcoin&limit=100", server.takeRequest().path)
+    }
+
+    @Test
     fun `a real assets body is parsed and mapped`() = runBlocking {
         server.enqueue(
             json(
@@ -55,6 +65,23 @@ class CoincapServiceContractTest {
         val body = service.getAssets(20).body()!!
 
         assertEquals("Bitcoin", body.data!!.single().toAsset()?.name)
+    }
+
+    @Test
+    fun `a real markets body is parsed and mapped`() = runBlocking {
+        server.enqueue(
+            json(
+                """{"timestamp":1,"data":[{"exchangeId":"binance","rank":"1","baseSymbol":"BTC",
+                    "baseId":"bitcoin","quoteSymbol":"USDT","quoteId":"tether","priceQuote":"60678.6",
+                    "priceUsd":"60674.2","volumeUsd24Hr":"1697509359.17","percentExchangeVolume":"14.87",
+                    "tradesCount24Hr":null,"updated":1795487567833}]}"""
+            )
+        )
+
+        val market = service.getMarkets("bitcoin", 100).body()!!.data!!.single().toMarket()!!
+
+        assertEquals("binance", market.exchangeId)
+        assertEquals("60674.2", market.price)
     }
 
     @Test
@@ -81,7 +108,9 @@ class CoincapServiceContractTest {
         server.enqueue(json("""{"data":[]}"""))
 
         service.getAssets(20)
+        service.getMarkets("bitcoin", 100)
 
+        assertEquals("Bearer test-key", server.takeRequest().getHeader("Authorization"))
         assertEquals("Bearer test-key", server.takeRequest().getHeader("Authorization"))
 
     }
