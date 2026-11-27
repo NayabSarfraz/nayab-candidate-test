@@ -1,6 +1,5 @@
-package com.yoti.android.cryptocurrencychallenge
+package com.yoti.android.cryptocurrencychallenge.data.network
 
-import com.yoti.android.cryptocurrencychallenge.data.network.CoinCapService
 import com.yoti.android.cryptocurrencychallenge.data.network.feature.assets.AssetsApiResponse
 import com.yoti.android.cryptocurrencychallenge.data.network.feature.markets.MarketsApiResponse
 import retrofit2.Response

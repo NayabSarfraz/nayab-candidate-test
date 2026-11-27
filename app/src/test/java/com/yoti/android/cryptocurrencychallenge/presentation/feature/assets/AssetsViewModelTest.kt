@@ -1,11 +1,10 @@
 package com.yoti.android.cryptocurrencychallenge.presentation.feature.assets
 
 import app.cash.turbine.test
-import com.yoti.android.cryptocurrencychallenge.FakeCoinRepository
 import com.yoti.android.cryptocurrencychallenge.MainDispatcherRule
 import com.yoti.android.cryptocurrencychallenge.R
 import com.yoti.android.cryptocurrencychallenge.domain.feature.assets.usecase.GetAssetListUseCase
-
+import com.yoti.android.cryptocurrencychallenge.domain.repository.FakeCoinRepository
 import com.yoti.android.cryptocurrencychallenge.domain.util.AppError
 import com.yoti.android.cryptocurrencychallenge.presentation.util.UiText
 import com.yoti.android.cryptocurrencychallenge.testutil.asset

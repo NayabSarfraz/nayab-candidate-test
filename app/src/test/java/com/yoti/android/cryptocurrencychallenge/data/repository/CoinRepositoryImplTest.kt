@@ -1,15 +1,13 @@
 package com.yoti.android.cryptocurrencychallenge.data.repository
 
-import com.yoti.android.cryptocurrencychallenge.FakeCoincapService
 import com.yoti.android.cryptocurrencychallenge.data.network.ErrorHandler
+import com.yoti.android.cryptocurrencychallenge.data.network.FakeCoincapService
 import com.yoti.android.cryptocurrencychallenge.data.network.feature.assets.AssetsApiResponse
 import com.yoti.android.cryptocurrencychallenge.data.network.feature.markets.MarketsApiResponse
 import com.yoti.android.cryptocurrencychallenge.domain.util.AppError
-
 import com.yoti.android.cryptocurrencychallenge.testutil.assetDto
 import com.yoti.android.cryptocurrencychallenge.testutil.httpError
 import com.yoti.android.cryptocurrencychallenge.testutil.marketDto
-
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

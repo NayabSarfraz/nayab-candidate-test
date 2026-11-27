@@ -1,7 +1,7 @@
 package com.yoti.android.cryptocurrencychallenge.domain.feature.market.usecase
 
-import com.yoti.android.cryptocurrencychallenge.FakeCoinRepository
 import com.yoti.android.cryptocurrencychallenge.domain.feature.market.model.Market
+import com.yoti.android.cryptocurrencychallenge.domain.repository.FakeCoinRepository
 import com.yoti.android.cryptocurrencychallenge.domain.util.AppError
 import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.assertNull

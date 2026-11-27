@@ -15,6 +15,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -23,7 +25,7 @@ import com.yoti.android.cryptocurrencychallenge.presentation.components.ContentC
 /** Placeholder of [MarketDetails] shown while the market is loading. */
 @Composable
 fun MarketsLoadingView(modifier: Modifier = Modifier) {
-    Column(modifier = modifier) {
+    Column(modifier = modifier.semantics { contentDescription = "Loading Market" }) {
         MarketSectionLabel(modifier = Modifier.padding(start = 4.dp, bottom = 12.dp))
         ContentCard(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(20.dp)) {

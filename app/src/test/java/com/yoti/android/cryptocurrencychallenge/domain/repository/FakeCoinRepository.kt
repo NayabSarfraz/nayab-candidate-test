@@ -1,8 +1,7 @@
-package com.yoti.android.cryptocurrencychallenge
+package com.yoti.android.cryptocurrencychallenge.domain.repository
 
 import com.yoti.android.cryptocurrencychallenge.domain.feature.assets.model.Asset
 import com.yoti.android.cryptocurrencychallenge.domain.feature.market.model.Market
-import com.yoti.android.cryptocurrencychallenge.domain.repository.CoinRepository
 
 /** Repository whose answers are set by the test; records how it was called. */
 class FakeCoinRepository : CoinRepository {

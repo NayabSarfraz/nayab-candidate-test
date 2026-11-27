@@ -2,12 +2,15 @@ package com.yoti.android.cryptocurrencychallenge
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
-import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ActivityScenario
+import com.yoti.android.cryptocurrencychallenge.domain.repository.FakeCoinRepository
 import com.yoti.android.cryptocurrencychallenge.presentation.HomeActivity
+import com.yoti.android.cryptocurrencychallenge.testutil.binanceMarket
 import com.yoti.android.cryptocurrencychallenge.testutil.bitcoin
 import com.yoti.android.cryptocurrencychallenge.testutil.ethereum
+import com.yoti.android.cryptocurrencychallenge.testutil.waitForText
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import org.junit.After
@@ -36,6 +39,7 @@ class RotationTest {
     fun setUp() {
         hilt.inject()
         repository.assets = listOf(bitcoin, ethereum)
+        repository.marketResult = Result.success(listOf(binanceMarket()))
         scenario = ActivityScenario.launch(HomeActivity::class.java)
     }
 
@@ -44,22 +48,29 @@ class RotationTest {
         scenario?.close()
     }
 
-    private fun waitForText(text: String) {
-        compose.waitUntil(timeoutMillis = 5_000) {
-            compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
-        }
-    }
-
     @Test
     fun theAssetsListSurvivesRotationWithoutReloading() {
-        waitForText("Bitcoin")
+        compose.waitForText("Bitcoin")
         assertEquals(1, repository.assetsRequests.size)
 
         scenario!!.recreate()
-        waitForText("Bitcoin")
+        compose.waitForText("Bitcoin")
 
         compose.onNodeWithText("Ethereum").assertIsDisplayed()
         assertEquals(1, repository.assetsRequests.size)
     }
 
+
+    @Test
+    fun theMarketsScreenSurvivesRotationWithoutReloading() {
+        compose.waitForText("Bitcoin")
+        compose.onNodeWithText("Bitcoin").performClick()
+        compose.waitForText("Binance")
+
+        scenario!!.recreate()
+        compose.waitForText("Binance")
+
+        compose.onNodeWithText("Markets").assertIsDisplayed()
+        assertEquals(1, repository.marketBaseIds.size)
+    }
 }
