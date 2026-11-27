@@ -1,6 +1,6 @@
 package com.yoti.android.cryptocurrencychallenge.data.network.feature.markets
 
-import com.yoti.android.cryptocurrencychallenge.data.util.symbolToUrl
+import com.yoti.android.cryptocurrencychallenge.common.symbolToUrl
 import com.yoti.android.cryptocurrencychallenge.domain.feature.market.model.Market
 
 

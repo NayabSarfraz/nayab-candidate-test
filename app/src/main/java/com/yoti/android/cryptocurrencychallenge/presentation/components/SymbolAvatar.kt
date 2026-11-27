@@ -11,7 +11,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import coil3.compose.SubcomposeAsyncImage
-import com.yoti.android.cryptocurrencychallenge.data.util.GENERIC_COIN_ICON_URL
+import com.yoti.android.cryptocurrencychallenge.common.GENERIC_COIN_ICON_URL
 
 /** Round logo of the coin with this [symbol]; coins without a logo get the generic coin icon. */
 @Composable

@@ -1,7 +1,7 @@
 package com.yoti.android.cryptocurrencychallenge.data.network.feature.assets
 
 
-import com.yoti.android.cryptocurrencychallenge.data.util.symbolToUrl
+import com.yoti.android.cryptocurrencychallenge.common.symbolToUrl
 import com.yoti.android.cryptocurrencychallenge.domain.feature.assets.model.Asset
 
 data class AssetDto(

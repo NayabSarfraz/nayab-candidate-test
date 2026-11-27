@@ -8,7 +8,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import com.yoti.android.cryptocurrencychallenge.data.util.GENERIC_COIN_ICON_URL
+import com.yoti.android.cryptocurrencychallenge.common.GENERIC_COIN_ICON_URL
 import com.yoti.android.cryptocurrencychallenge.domain.util.AppError
 import com.yoti.android.cryptocurrencychallenge.presentation.feature.market.MarketDetails
 import com.yoti.android.cryptocurrencychallenge.presentation.feature.market.MarketHeader

@@ -1,4 +1,4 @@
-package com.yoti.android.cryptocurrencychallenge.data.util
+package com.yoti.android.cryptocurrencychallenge.common
 
 import java.text.SimpleDateFormat
 import java.util.Date

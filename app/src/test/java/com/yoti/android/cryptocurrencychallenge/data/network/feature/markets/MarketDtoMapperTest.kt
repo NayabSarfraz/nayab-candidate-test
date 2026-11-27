@@ -1,6 +1,6 @@
 package com.yoti.android.cryptocurrencychallenge.data.network.feature.markets
 
-import com.yoti.android.cryptocurrencychallenge.data.util.GENERIC_COIN_ICON_URL
+import com.yoti.android.cryptocurrencychallenge.common.GENERIC_COIN_ICON_URL
 import com.yoti.android.cryptocurrencychallenge.testutil.PreviewIconUrlTest
 import com.yoti.android.cryptocurrencychallenge.testutil.marketDto
 import junit.framework.TestCase.assertEquals

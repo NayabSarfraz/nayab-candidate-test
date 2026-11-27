@@ -1,7 +1,7 @@
 package com.yoti.android.cryptocurrencychallenge.domain.feature.market.usecase
 
-import com.yoti.android.cryptocurrencychallenge.data.util.CurrencyFormatter
-import com.yoti.android.cryptocurrencychallenge.data.util.DateFormatter
+import com.yoti.android.cryptocurrencychallenge.common.CurrencyFormatter
+import com.yoti.android.cryptocurrencychallenge.common.DateFormatter
 import com.yoti.android.cryptocurrencychallenge.domain.feature.market.model.Market
 import com.yoti.android.cryptocurrencychallenge.domain.repository.CoinRepository
 import javax.inject.Inject
