@@ -1,0 +1,80 @@
+package com.yoti.android.cryptocurrencychallenge.presentation.feature.assets
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.yoti.android.cryptocurrencychallenge.R
+import com.yoti.android.cryptocurrencychallenge.domain.feature.assets.model.Asset
+import com.yoti.android.cryptocurrencychallenge.presentation.components.ContentCard
+import com.yoti.android.cryptocurrencychallenge.presentation.components.SymbolAvatar
+
+
+@Composable
+fun AssetsList(
+    assets: List<Asset>, onAssetClick: (Asset) -> Unit, modifier: Modifier = Modifier
+) {
+    LazyColumn(
+        modifier = modifier,
+        contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        items(items = assets, key = { it.id }) { asset ->
+            ContentCard(modifier = Modifier.fillMaxWidth()) {
+                AssetListItem(asset = asset, onClick = { onAssetClick(asset) })
+            }
+        }
+    }
+}
+
+@Composable
+fun AssetListItem(
+    asset: Asset, onClick: () -> Unit, modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        SymbolAvatar(symbol = asset.symbol)
+        Text(
+            text = asset.name,
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f)
+        )
+        Icon(
+            painter = painterResource(R.drawable.ic_chevron_right),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun AssetListItemPreview() {
+    MaterialTheme {
+        AssetListItem(
+            asset = Asset(id = "bitcoin", name = "Bitcoin", symbol = "BTC"), onClick = {})
+    }
+}

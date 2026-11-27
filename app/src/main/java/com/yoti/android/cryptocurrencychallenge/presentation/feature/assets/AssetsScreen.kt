@@ -1,38 +1,57 @@
 package com.yoti.android.cryptocurrencychallenge.presentation.feature.assets
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
+import com.yoti.android.cryptocurrencychallenge.domain.feature.assets.model.Asset
+import com.yoti.android.cryptocurrencychallenge.presentation.components.ErrorView
+
 
 @Composable
-fun AssetsScreen(assets: List<AssetUiItem>, modifier: Modifier = Modifier) {
-    LazyColumn(modifier = modifier.fillMaxSize()) {
-        items(assets) { asset ->
-            Column(
+fun AssetsScreen(
+    uiState: AssetsUiState,
+    onAction: (AssetsUiAction) -> Unit,
+    onAssetClick: (Asset) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+    ) {
+        when (uiState) {
+            AssetsUiState.Loading -> AssetsLoadingView()
+
+            is AssetsUiState.Content -> AssetsList(assets = uiState.assets, onAssetClick = onAssetClick)
+
+            is AssetsUiState.Error -> ErrorView(
+                message = uiState.message,
+                onRetry = { onAction(AssetsUiAction.Retry) },
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 12.dp)
-            ) {
-                Text(text = asset.name, style = MaterialTheme.typography.titleMedium)
-                Text(text = asset.symbol, style = MaterialTheme.typography.bodyMedium)
-            }
+                    .weight(1f)
+                    .fillMaxSize()
+            )
         }
     }
 }
+private val PreviewAssets = listOf(
+    Asset(id = "bitcoin", name = "Bitcoin", symbol = "BTC"),
+    Asset(id = "ethereum", name = "Ethereum", symbol = "ETH"),
+    Asset(id = "tether", name = "Tether USDt", symbol = "USDT")
+)
 
-@Preview(showBackground = true)
+@Preview(showBackground = true, heightDp = 800)
 @Composable
-private fun AssetsScreenPreview() {
+private fun AssetsScreenContentPreview() {
     MaterialTheme {
-        AssetsScreen(assets = dummyAssets)
+        AssetsScreen(
+            uiState = AssetsUiState.Content(PreviewAssets),
+            onAction = {},
+            onAssetClick = {}
+        )
     }
 }

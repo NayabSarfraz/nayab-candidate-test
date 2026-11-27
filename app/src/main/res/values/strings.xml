@@ -5,6 +5,8 @@
     <string name="rank_title">Rank</string>
     <string name="price_title">Price</string>
     <string name="date_title">Date</string>
+    <string name="retry">Retry</string>
+    <string name="error_generic">Something went wrong</string>
 
     <string name="error_rate_limited_message">The service is limiting requests right now. Wait a moment and try again.</string>
     <string name="error_network_message">Can\'t reach the server. Check your connection and try again.</string>
