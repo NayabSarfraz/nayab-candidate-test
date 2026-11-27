@@ -33,3 +33,61 @@ Below some points and tips that we evaluate:
 # Reference links
 - Coincap API: https://docs.coincap.io/
 
+---
+
+# Solution (V1)
+
+The app lists crypto assets (name and symbol). Tapping an asset opens the market with the highest 24h volume,
+showing Exchange ID, Rank, Price and the updated date (`dd/MM/yyyy`).
+
+## Configuration
+
+Copy `local.properties.sample` to `local.properties` (git-ignored) and set `COIN_API_KEY`
+and `COIN_API_BASE_URL` (the CoinCap v3 base URL with a trailing slash.
+
+## Architecture
+
+- **data**: Retrofit service, DTO mappers, `ErrorHandler`, repository implementation.
+- **domain**: models, repository interface, use cases.
+- **presentation**: Compose screens in Fragments, one `ViewModel` per screen exposing a sealed UI state
+  (`Loading`, `Content`/`Data`, `Empty`, `Error`) and an `onAction` for user input such as `Retry`.
+- **common**: small shared helpers (formatters, icon URL).
+
+**Decisions:**
+
+- **No nulls reach the UI.** Mappers drop rows missing the essential fields and turn optional ones into empty text.
+- **Error handling.** Failures become an `AppError` (`Network`, `RateLimited`, `Client`, `Server`, `Unexpected`)
+  shown with a message and a Retry button. This covers the API's rate limiting.
+- **Top market.** The use case requests the first 100 markets of the asset and picks the highest `volumeUsd24Hr`.
+  The API docs don't state an order, but in Postman, with limits of 100, 2000 and 10000, the markets came back in the
+  same order every time, highest volume first and lowest at the end. Based on that observation, the first 100 are
+  enough. The explicit maximum in the use case keeps the result correct if the order inside that page changed. If the
+  API stopped sorting by volume, the best market could fall outside the first 100. The date uses the device time zone.
+
+## Testing
+
+86 tests: 63 unit and 23 instrumented.
+
+**Unit tests** (`./gradlew testDebugUnitTest`)
+
+- Mappers: DTO to model, dropped rows, empty fallbacks, numeric precision of the volume.
+- Repository: mapping, arguments passed to the service, failure mapping, cancellation.
+- Contract test with `MockWebServer`: the real request path and query, the API key header, a real response body, and
+  how HTTP errors reach the `ErrorHandler`.
+- Use cases: top market selection (highest volume), price and date formatting, empty and failure results.
+- ViewModels: state transitions (`Loading` -> result, `Retry`), tested with Turbine, and the base id argument.
+- Formatters and error message mapping.
+
+**Instrumented tests** (`./gradlew connectedDebugAndroidTest`)
+
+- Compose UI tests for each screen state and each component, using text and content descriptions (no test tags).
+- Hilt tests that replace the repository with a fake: navigation (asset -> markets, both back paths, error and
+  Retry), rotation (state survives, nothing is fetched again) and a full journey (failure, Retry, list, market, back).
+
+Fakes are used instead of mocks, so tests check the resulting state rather than how the code calls its dependencies.
+
+## Planned for V2
+
+- Pagination of the assets list
+- Screenshot tests
+- A refreshed color scheme
