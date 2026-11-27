@@ -34,6 +34,7 @@ fun marketDto(
 fun asset(id: String) = Asset(
     id = id,
     name = "Name $id",
+    symbol = "BTC",
     symbolUrl = "https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/128/color/btc.png"
 )
 

@@ -23,5 +23,5 @@ fun AssetDto.toAsset(): Asset? {
     val id = id ?: return null
     val name = name ?: return null
     // The symbol is optional, so an asset without one is still shown.
-    return Asset(id = id, name = name, symbolUrl = symbolToUrl(symbol))
+    return Asset(id = id, name = name, symbol = symbol.orEmpty(), symbolUrl = symbolToUrl(symbol))
 }

@@ -2,6 +2,7 @@ package com.yoti.android.cryptocurrencychallenge.presentation.feature.assets
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -54,14 +55,23 @@ fun AssetListItem(
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         SymbolAvatar(symbolUrl = asset.symbolUrl)
-        Text(
-            text = asset.name,
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.onSurface,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f)
-        )
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = asset.name,
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            if (asset.symbol.isNotBlank()) {
+                Text(
+                    text = asset.symbol,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1
+                )
+            }
+        }
         Icon(
             painter = painterResource(R.drawable.ic_chevron_right),
             contentDescription = null,
@@ -74,7 +84,6 @@ fun AssetListItem(
 @Composable
 private fun AssetListItemPreview() {
     MaterialTheme {
-        AssetListItem(
-            asset = Asset(id = "bitcoin", name = "Bitcoin", symbolUrl = "https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/128/color"), onClick = {})
+        AssetListItem(asset = PreviewAssets.first(), onClick = {})
     }
 }

@@ -15,6 +15,7 @@ class AssetDtoMapperTest {
 
         assertEquals("bitcoin", asset?.id)
         assertEquals("Bitcoin", asset?.name)
+        assertEquals("BTC", asset?.symbol)
         assertEquals(PreviewIconUrlTest, asset?.symbolUrl)
     }
 
@@ -29,6 +30,7 @@ class AssetDtoMapperTest {
         val asset = assetDto(id = "a", name = "A", symbol = null).toAsset()
 
         assertEquals("a", asset?.id)
+        assertEquals("", asset?.symbol)
         assertEquals(GENERIC_COIN_ICON_URL, asset?.symbolUrl)
     }
 }

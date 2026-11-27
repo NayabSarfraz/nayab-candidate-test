@@ -7,8 +7,8 @@ import java.math.BigDecimal
 const val PreviewIconUrlTest =
     "https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/128/color/btc.png"
 
-val bitcoin = Asset(id = "bitcoin", name = "Bitcoin", symbolUrl = PreviewIconUrlTest)
-val ethereum = Asset(id = "ethereum", name = "Ethereum", symbolUrl = PreviewIconUrlTest)
+val bitcoin = Asset(id = "bitcoin", name = "Bitcoin", symbol = "BTC", symbolUrl = PreviewIconUrlTest)
+val ethereum = Asset(id = "ethereum", name = "Ethereum", symbol = "ETH", symbolUrl = PreviewIconUrlTest)
 
 
 /** What the (fake) repository returns: values as the API sends them. */
