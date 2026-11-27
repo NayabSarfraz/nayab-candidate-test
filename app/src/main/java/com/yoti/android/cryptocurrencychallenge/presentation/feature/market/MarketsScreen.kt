@@ -11,13 +11,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.yoti.android.cryptocurrencychallenge.R
-import com.yoti.android.cryptocurrencychallenge.domain.feature.market.model.Market
 import com.yoti.android.cryptocurrencychallenge.domain.util.AppError
 import com.yoti.android.cryptocurrencychallenge.presentation.components.AppToolbar
 import com.yoti.android.cryptocurrencychallenge.presentation.components.ErrorView
 import com.yoti.android.cryptocurrencychallenge.presentation.util.UiText
 import com.yoti.android.cryptocurrencychallenge.presentation.util.asUiText
-import java.math.BigDecimal
 
 @Composable
 fun MarketsScreen(
@@ -44,6 +42,7 @@ fun MarketsScreen(
                 MarketHeader(
                     baseId = uiState.market.baseId,
                     baseSymbol = uiState.market.baseSymbol,
+                    symbolUrl = uiState.market.symbolUrl,
                     modifier = Modifier.padding(20.dp)
                 )
                 MarketDetails(
@@ -76,17 +75,7 @@ fun MarketsScreen(
 private fun MarketsScreenDataPreview() {
     MaterialTheme {
         MarketsScreen(
-            uiState = MarketsUiState.Data(
-                Market(
-                    exchangeId = "binance",
-                    baseId = "bitcoin",
-                    volumeUsd24Hr = BigDecimal.ZERO,
-                    baseSymbol = "BTC",
-                    rank = "1",
-                    price = "\$61,534.24",
-                    updated = "23/11/2026"
-                )
-            ),
+            uiState = MarketsUiState.Data(PreviewMarket),
             onAction = {},
             onBackClick = {}
         )

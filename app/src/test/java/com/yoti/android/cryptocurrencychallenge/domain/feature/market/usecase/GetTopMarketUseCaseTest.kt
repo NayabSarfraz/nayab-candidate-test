@@ -3,6 +3,7 @@ package com.yoti.android.cryptocurrencychallenge.domain.feature.market.usecase
 import com.yoti.android.cryptocurrencychallenge.domain.feature.market.model.Market
 import com.yoti.android.cryptocurrencychallenge.domain.repository.FakeCoinRepository
 import com.yoti.android.cryptocurrencychallenge.domain.util.AppError
+import com.yoti.android.cryptocurrencychallenge.testutil.PreviewIconUrlTest
 import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.assertNull
 import junit.framework.TestCase.assertSame
@@ -38,6 +39,7 @@ class GetTopMarketUseCaseTest {
         baseId = "bitcoin",
         volumeUsd24Hr = BigDecimal(volume),
         baseSymbol = "BTC",
+        symbolUrl = PreviewIconUrlTest,
         rank = "1",
         price = price,
         updated = updated

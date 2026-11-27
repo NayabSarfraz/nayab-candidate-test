@@ -1,5 +1,7 @@
 package com.yoti.android.cryptocurrencychallenge.data.network.feature.markets
 
+import com.yoti.android.cryptocurrencychallenge.data.util.GENERIC_COIN_ICON_URL
+import com.yoti.android.cryptocurrencychallenge.testutil.PreviewIconUrlTest
 import com.yoti.android.cryptocurrencychallenge.testutil.marketDto
 import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.assertNull
@@ -18,6 +20,7 @@ class MarketDtoMapperTest {
         assertEquals("binance", market.exchangeId)
         assertEquals("bitcoin", market.baseId)
         assertEquals("BTC", market.baseSymbol)
+        assertEquals(PreviewIconUrlTest, market.symbolUrl)
         assertEquals("1", market.rank)
         assertEquals("61123.569999999999708962", market.price)
         assertEquals("1795466262814", market.updated)
@@ -45,6 +48,7 @@ class MarketDtoMapperTest {
 
         assertEquals("binance", market.exchangeId)
         assertEquals("", market.baseSymbol)
+        assertEquals(GENERIC_COIN_ICON_URL, market.symbolUrl)
         assertEquals("", market.rank)
         assertEquals("", market.price)
         assertEquals("", market.updated)

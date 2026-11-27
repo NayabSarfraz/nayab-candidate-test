@@ -1,5 +1,6 @@
 package com.yoti.android.cryptocurrencychallenge.data.network.feature.markets
 
+import com.yoti.android.cryptocurrencychallenge.data.util.symbolToUrl
 import com.yoti.android.cryptocurrencychallenge.domain.feature.market.model.Market
 
 
@@ -28,6 +29,7 @@ fun MarketDto.toMarket(): Market? {
         baseId = baseId,
         volumeUsd24Hr = volumeUsd24Hr,
         baseSymbol = baseSymbol.orEmpty(),
+        symbolUrl = symbolToUrl(baseSymbol),
         rank = rank?.takeIf { it.toIntOrNull() != null }.orEmpty(),
         price = priceUsd?.takeIf { it.toBigDecimalOrNull() != null }.orEmpty(),
         updated = updated?.toString().orEmpty()

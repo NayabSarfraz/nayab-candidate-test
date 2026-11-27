@@ -8,6 +8,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import com.yoti.android.cryptocurrencychallenge.data.util.GENERIC_COIN_ICON_URL
 import com.yoti.android.cryptocurrencychallenge.domain.util.AppError
 import com.yoti.android.cryptocurrencychallenge.presentation.feature.market.MarketDetails
 import com.yoti.android.cryptocurrencychallenge.presentation.feature.market.MarketHeader
@@ -15,6 +16,7 @@ import com.yoti.android.cryptocurrencychallenge.presentation.feature.market.Mark
 import com.yoti.android.cryptocurrencychallenge.presentation.feature.market.MarketsUiAction
 import com.yoti.android.cryptocurrencychallenge.presentation.feature.market.MarketsUiState
 import com.yoti.android.cryptocurrencychallenge.presentation.util.asUiText
+import com.yoti.android.cryptocurrencychallenge.testutil.PreviewIconUrlTest
 import com.yoti.android.cryptocurrencychallenge.testutil.binanceMarketShown
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -99,10 +101,18 @@ class MarketsScreenTest {
 
     @Test
     fun headerShowsTheCapitalizedBaseIdAndTheSymbol() {
-        compose.setContent { MaterialTheme { MarketHeader(baseId = "bitcoin", baseSymbol = "BTC") } }
+        compose.setContent { MaterialTheme { MarketHeader(baseId = "bitcoin", baseSymbol = "BTC", symbolUrl = PreviewIconUrlTest) } }
 
         compose.onNodeWithText("Bitcoin").assertIsDisplayed()
         compose.onNodeWithText("BTC").assertIsDisplayed()
+    }
+
+    @Test
+    fun headerWithoutASymbolShowsOnlyTheName() {
+        compose.setContent { MaterialTheme { MarketHeader(baseId = "bitcoin", baseSymbol = "", symbolUrl = GENERIC_COIN_ICON_URL) } }
+
+        compose.onNodeWithText("Bitcoin").assertIsDisplayed()
+        compose.onNodeWithText("BTC").assertDoesNotExist()
     }
 
     @Test

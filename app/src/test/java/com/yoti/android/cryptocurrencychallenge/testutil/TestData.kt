@@ -42,6 +42,7 @@ fun market(exchange: String = "binance", volume: String = "100") = Market(
     baseId = "bitcoin",
     volumeUsd24Hr = BigDecimal(volume),
     baseSymbol = "BTC",
+    symbolUrl = PreviewIconUrlTest,
     rank = "1",
     price = "1",
     updated = ""

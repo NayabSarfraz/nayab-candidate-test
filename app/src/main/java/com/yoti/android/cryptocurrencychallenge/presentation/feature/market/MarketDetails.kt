@@ -28,7 +28,6 @@ import com.yoti.android.cryptocurrencychallenge.R
 import com.yoti.android.cryptocurrencychallenge.domain.feature.market.model.Market
 import com.yoti.android.cryptocurrencychallenge.presentation.components.ContentCard
 import com.yoti.android.cryptocurrencychallenge.presentation.util.capitalizeFirst
-import java.math.BigDecimal
 
 internal const val StatTileAlpha = 0.4f
 
@@ -149,15 +148,7 @@ private fun StatTile(
 private fun MarketDetailsPreview() {
     MaterialTheme {
         MarketDetails(
-            market = Market(
-                exchangeId = "binance",
-                baseId = "bitcoin",
-                volumeUsd24Hr = BigDecimal.ZERO,
-                baseSymbol = "BTC",
-                rank = "1",
-                price = "\$61,534.24",
-                updated = "23/11/2026"
-            ),
+            market = PreviewMarket,
             modifier = Modifier.padding(16.dp)
         )
     }

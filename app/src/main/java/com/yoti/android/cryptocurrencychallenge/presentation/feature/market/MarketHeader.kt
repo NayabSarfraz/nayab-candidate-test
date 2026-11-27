@@ -18,6 +18,7 @@ import com.yoti.android.cryptocurrencychallenge.presentation.util.capitalizeFirs
 fun MarketHeader(
     baseId: String,
     baseSymbol: String,
+    symbolUrl: String,
     modifier: Modifier = Modifier
 ) {
     Row(
@@ -25,7 +26,7 @@ fun MarketHeader(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        SymbolAvatar(symbolUrl = baseSymbol, size = 48.dp)
+        SymbolAvatar(symbolUrl = symbolUrl, size = 48.dp)
         Column {
             Text(
                 text = baseId.capitalizeFirst(),
@@ -46,5 +47,5 @@ fun MarketHeader(
 @Preview(showBackground = true)
 @Composable
 private fun MarketHeaderPreview() {
-    MaterialTheme { MarketHeader(baseId = "bitcoin", baseSymbol = "BTC") }
+    MaterialTheme { MarketHeader(baseId = "bitcoin", baseSymbol = "BTC", symbolUrl = PreviewMarket.symbolUrl) }
 }

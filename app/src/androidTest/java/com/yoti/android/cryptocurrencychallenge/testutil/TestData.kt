@@ -17,6 +17,7 @@ fun binanceMarket() = Market(
     baseId = "bitcoin",
     volumeUsd24Hr = BigDecimal("1000"),
     baseSymbol = "BTC",
+    symbolUrl = PreviewIconUrlTest,
     rank = "1",
     price = "60000",
     updated = "1795466262814"
