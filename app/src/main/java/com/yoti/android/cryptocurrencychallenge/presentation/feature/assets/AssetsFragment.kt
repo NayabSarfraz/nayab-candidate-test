@@ -13,6 +13,7 @@ import androidx.fragment.app.viewModels
 import androidx.paging.compose.collectAsLazyPagingItems
 import com.yoti.android.cryptocurrencychallenge.R
 import com.yoti.android.cryptocurrencychallenge.presentation.feature.market.MarketFragment
+import com.yoti.android.cryptocurrencychallenge.presentation.theme.AppTheme
 
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -27,7 +28,7 @@ class AssetsFragment : Fragment() {
     ): View = ComposeView(requireContext()).apply {
         setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
         setContent {
-            MaterialTheme {
+            AppTheme {
                 AssetsScreen(
                     assets = viewModel.assets.collectAsLazyPagingItems(),
                     onAction = viewModel::onAction,
