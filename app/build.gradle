@@ -47,6 +47,16 @@ android {
     testOptions {
         unitTests {
             includeAndroidResources = true
+            all { test ->
+                def requested = gradle.startParameter.taskNames
+                if (!requested.any { it.toLowerCase().contains('roborazzi') }) {
+                    if (requested.contains('--tests')) {
+                        test.systemProperty 'roborazzi.test.verify', 'true'
+                    } else {
+                        test.exclude '**/screenshot/**'
+                    }
+                }
+            }
         }
     }
 
