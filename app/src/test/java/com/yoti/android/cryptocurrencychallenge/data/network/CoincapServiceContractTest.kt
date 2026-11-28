@@ -35,12 +35,12 @@ class CoincapServiceContractTest {
         MockResponse().setResponseCode(code).setBody(body)
 
     @Test
-    fun `assets request has the path and limit`() = runBlocking {
+    fun `assets request has the path, limit and offset`() = runBlocking {
         server.enqueue(json("""{"data":[],"timestamp":1}"""))
 
-        service.getAssets(limit = 20)
+        service.getAssets(limit = 20, offset = 40)
 
-        assertEquals("/v3/assets?limit=20", server.takeRequest().path)
+        assertEquals("/v3/assets?limit=20&offset=40", server.takeRequest().path)
     }
 
     @Test
@@ -62,7 +62,7 @@ class CoincapServiceContractTest {
             )
         )
 
-        val body = service.getAssets(20).body()!!
+        val body = service.getAssets(20, 0).body()!!
 
         assertEquals("Bitcoin", body.data!!.single().toAsset()?.name)
     }
@@ -88,7 +88,7 @@ class CoincapServiceContractTest {
     fun `a rate limit response reaches the error handler as RateLimited`() = runBlocking {
         server.enqueue(json("""{"error":"rate_limit","retry_after_ms":60000}""", code = 429))
 
-        val response = service.getAssets(20)
+        val response = service.getAssets(20, 0)
 
         assertTrue(ErrorHandler().handle(response) is AppError.RateLimited)
     }
@@ -97,7 +97,7 @@ class CoincapServiceContractTest {
     fun `a server error reaches the error handler as Server`() = runBlocking {
         server.enqueue(json("oops", code = 500))
 
-        val response = service.getAssets(20)
+        val response = service.getAssets(20, 0)
 
         assertEquals(500, (ErrorHandler().handle(response) as AppError.Server).code)
     }
@@ -107,7 +107,7 @@ class CoincapServiceContractTest {
         server.enqueue(json("""{"data":[]}"""))
         server.enqueue(json("""{"data":[]}"""))
 
-        service.getAssets(20)
+        service.getAssets(20, 0)
         service.getMarkets("bitcoin", 100)
 
         assertEquals("Bearer test-key", server.takeRequest().getHeader("Authorization"))

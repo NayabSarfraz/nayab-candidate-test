@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name">Cryptocurrency Challenge</string>
     <string name="assets_title">Crypto Assets</string>
+    <string name="assets_loading_more_description">Loading more assets</string>
     <string name="exchange_id_title">Exchange ID</string>
     <string name="rank_title">Rank</string>
     <string name="price_title">Price</string>

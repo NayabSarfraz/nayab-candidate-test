@@ -10,6 +10,13 @@ const val PreviewIconUrlTest =
 val bitcoin = Asset(id = "bitcoin", name = "Bitcoin", symbol = "BTC", symbolUrl = PreviewIconUrlTest)
 val ethereum = Asset(id = "ethereum", name = "Ethereum", symbol = "ETH", symbolUrl = PreviewIconUrlTest)
 
+fun asset(index: Int) = Asset(
+    id = "asset$index",
+    name = "Name $index",
+    symbol = "S$index",
+    symbolUrl = PreviewIconUrlTest
+)
+
 
 /** What the (fake) repository returns: values as the API sends them. */
 fun binanceMarket() = Market(

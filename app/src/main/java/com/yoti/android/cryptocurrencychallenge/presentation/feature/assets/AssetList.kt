@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -22,15 +21,18 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.paging.LoadState
+import androidx.paging.compose.LazyPagingItems
 import com.yoti.android.cryptocurrencychallenge.R
 import com.yoti.android.cryptocurrencychallenge.domain.feature.assets.model.Asset
 import com.yoti.android.cryptocurrencychallenge.presentation.components.ContentCard
 import com.yoti.android.cryptocurrencychallenge.presentation.components.SymbolAvatar
+import com.yoti.android.cryptocurrencychallenge.presentation.util.asUiText
 
 
 @Composable
 fun AssetsList(
-    assets: List<Asset>, onAssetClick: (Asset) -> Unit, modifier: Modifier = Modifier
+    assets: LazyPagingItems<Asset>, onAssetClick: (Asset) -> Unit, modifier: Modifier = Modifier
 ) {
     val bottomInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     LazyColumn(
@@ -38,10 +40,19 @@ fun AssetsList(
         contentPadding = PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 16.dp + bottomInset),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        items(items = assets, key = { it.id }) { asset ->
-            ContentCard(modifier = Modifier.fillMaxWidth()) {
-                AssetListItem(asset = asset, onClick = { onAssetClick(asset) })
+        items(count = assets.itemCount) { index ->
+            assets[index]?.let { asset ->
+                ContentCard(modifier = Modifier.fillMaxWidth()) {
+                    AssetListItem(asset = asset, onClick = { onAssetClick(asset) })
+                }
             }
+        }
+        when (val append = assets.loadState.append) {
+            is LoadState.Loading -> item { AssetsAppendLoading() }
+            is LoadState.Error -> item {
+                AssetsAppendError(message = append.error.asUiText(), onRetry = { assets.retry() })
+            }
+            is LoadState.NotLoading -> Unit
         }
     }
 }

@@ -10,7 +10,8 @@ import retrofit2.http.Query
 interface CoinCapService {
     @GET("assets")
     suspend fun getAssets(
-        @Query("limit") limit: Int
+        @Query("limit") limit: Int,
+        @Query("offset") offset: Int
     ): Response<AssetsApiResponse>
 
     @GET("markets")
