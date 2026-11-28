@@ -27,7 +27,7 @@ android {
         versionCode 1
         versionName "1.0"
         
-        testInstrumentationRunner 'com.yoti.android.data.di.HiltTestRunner'
+        testInstrumentationRunner 'com.yoti.android.cryptocurrencychallenge.data.di.HiltTestRunner'
         buildConfigField 'String', 'COIN_API_KEY', "\"${localProperties.getProperty('COIN_API_KEY', '')}\""
         buildConfigField 'String', 'COIN_API_BASE_URL', "\"${localProperties.getProperty('COIN_API_BASE_URL', '')}\""
     }

@@ -1,4 +1,4 @@
-package com.yoti.android.data.di
+package com.yoti.android.cryptocurrencychallenge.data.di
 
 import android.app.Application
 import android.content.Context
