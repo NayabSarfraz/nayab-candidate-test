@@ -6,7 +6,6 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ActivityScenario
-import androidx.test.espresso.Espresso.pressBack
 import com.yoti.android.cryptocurrencychallenge.domain.repository.FakeCoinRepository
 import com.yoti.android.cryptocurrencychallenge.domain.util.AppError
 import com.yoti.android.cryptocurrencychallenge.presentation.HomeActivity
@@ -86,7 +85,7 @@ class NavigationTest {
         compose.onNodeWithText("Ethereum").performClick()
         compose.waitForText("Binance")
 
-        pressBack()
+        scenario!!.onActivity { it.onBackPressedDispatcher.onBackPressed() }
         compose.waitForText("Crypto Assets")
 
         compose.onNodeWithText("Bitcoin").assertIsDisplayed()
