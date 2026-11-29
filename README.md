@@ -34,60 +34,76 @@ Below some points and tips that we evaluate:
 - Coincap API: https://docs.coincap.io/
 
 ---
-
-# Solution (V1)
-
-The app lists crypto assets (name and symbol). Tapping an asset opens the market with the highest 24h volume,
-showing Exchange ID, Rank, Price and the updated date (`dd/MM/yyyy`).
+# Solution
+A two-screen app: a list of crypto assets, and the highest-volume market of the asset you tap.
 
 ## Configuration
 
-Copy `local.properties.sample` to `local.properties` (git-ignored) and set `COIN_API_KEY`
-and `COIN_API_BASE_URL` (the CoinCap v3 base URL with a trailing slash.
+**Built with Android Studio Rabbit 2 | 2026.2.2 Patch 1, AGP 9.5.3, Gradle 9.8.0, Kotlin 2.4.21 and JDK 17. The app targets SDK 37.**
+
+Please copy `local.properties.sample` to `local.properties` (git-ignored) and set `COIN_API_KEY` and
+`COIN_API_BASE_URL` (the CoinCap v3 base URL, with a trailing slash).
 
 ## Architecture
+Clean Architecture, with an MVI-style presentation layer (state down, actions up).
 
-- **data**: Retrofit service, DTO mappers, `ErrorHandler`, repository implementation.
+- **data**: Retrofit service, DTO mappers, `ErrorHandler`, repository, Paging 3 source.
 - **domain**: models, repository interface, use cases.
-- **presentation**: Compose screens in Fragments, one `ViewModel` per screen exposing a sealed UI state
-  (`Loading`, `Content`/`Data`, `Empty`, `Error`) and an `onAction` for user input such as `Retry`.
+- **presentation**: Compose screens in Fragments. Each ViewModel exposes the screen state and an `onAction` for input such as `Retry`.
 - **common**: small shared helpers (formatters, icon URL).
 
 **Decisions:**
 
-- **No nulls reach the UI.** Mappers drop rows missing the essential fields and turn optional ones into empty text.
-- **Error handling.** Failures become an `AppError` (`Network`, `RateLimited`, `Client`, `Server`, `Unexpected`)
-  shown with a message and a Retry button. This covers the API's rate limiting.
-- **Top market.** The use case requests the first 100 markets of the asset and picks the highest `volumeUsd24Hr`.
-  The API docs don't state an order, but in Postman, with limits of 100, 2000 and 10000, the markets came back in the
-  same order every time, highest volume first and lowest at the end. Based on that observation, the first 100 are
-  enough. The explicit maximum in the use case keeps the result correct if the order inside that page changed. If the
-  API stopped sorting by volume, the best market could fall outside the first 100. The date uses the device time zone.
+- **No nulls reach the UI.** Mappers drop rows missing essential fields and turn optional ones into empty text.
+- **Errors.** Every failure becomes an `AppError` (`Network`, `RateLimited`, `Client`, `Server`, `Unexpected`) shown with a message and a Retry button. This covers the API's rate limiting, including while scrolling (the loaded assets stay and the message appears at the end of the list).
+- **Top market.** The use case requests the first 100 markets and picks the highest `volumeUsd24Hr`. The docs don't state an order, but in Postman (limits 100, 2000 and 10000) the markets always came back highest volume first, so based on that observation 100 is enough. 
 
 ## Testing
 
-86 tests: 63 unit and 23 instrumented.
+96 tests, using fakes instead of mocks:
 
-**Unit tests** (`./gradlew testDebugUnitTest`)
+- **Unit (62):** mappers, repository, a `MockWebServer` contract test, paging source, use cases, ViewModels (Turbine) and formatters.
+- **UI (Compose, instrumented):** each screen state and component, with no test tags.
+- **End-to-end (Hilt, instrumented):** navigation, rotation and a full journey, with a fake repository.
+- **Screenshot (5):** Roborazzi. Run `./gradlew verifyRoborazziDebug` to check them and `./gradlew recordRoborazziDebug` to update the images.
 
-- Mappers: DTO to model, dropped rows, empty fallbacks, numeric precision of the volume.
-- Repository: mapping, arguments passed to the service, failure mapping, cancellation.
-- Contract test with `MockWebServer`: the real request path and query, the API key header, a real response body, and
-  how HTTP errors reach the `ErrorHandler`.
-- Use cases: top market selection (highest volume), price and date formatting, empty and failure results.
-- ViewModels: state transitions (`Loading` -> result, `Retry`), tested with Turbine, and the base id argument.
-- Formatters and error message mapping.
+## Versioning and Git usage
 
-**Instrumented tests** (`./gradlew connectedDebugAndroidTest`)
+V1 (`v1.0`) contains everything the challenge asks for: the assets list with name and symbol, the top-volume market details, error handling for the API's rate limiting, and tests. The assets list in V1 is deliberately basic (one request for the first 20 assets). V2 (`v2.0`) improves on it with pagination (Paging 3), a new color theme, the AGP 9 / Kotlin 2.4 / SDK 37 upgrade, and screenshot tests.
+- **Branches:** `main` holds released versions and `development` is the integration branch. Work happens on short-lived branches with a type prefix: `chore/` (project setup), `feat/` (features), `fix/` (bug fixes), `refactor/`, and `test/`.
+- **Releases:** I cut a `release/vX.0` branch from `development` for the final changes (README, last fixes), merge it into `main` with a merge commit, tag it (`v1.0`, `v2.0`), and then merge `main` back into `development`.
+- **Commits:** each commit has a short imperative title and a bullet-list description, and does one thing, for example "Add markets data flow from API to ViewModel".
+- **Bugs found after a feature were fixed on their own branches** (for example `fix/repeated-market-symbol-icon`) so the history shows what was fixed and why.
 
-- Compose UI tests for each screen state and each component, using text and content descriptions (no test tags).
-- Hilt tests that replace the repository with a fake: navigation (asset -> markets, both back paths, error and
-  Retry), rotation (state survives, nothing is fetched again) and a full journey (failure, Retry, list, market, back).
 
-Fakes are used instead of mocks, so tests check the resulting state rather than how the code calls its dependencies.
+## Notes 📝
+**Timeline:** I have worked on this assignment, over several short sessions rather than one continuous block of time.
 
-## Planned for V2
+**1. Code Limitations:**
 
-- Pagination of the assets list
-- Screenshot tests
-- A refreshed color scheme
+- API paths and query parameter names are string literals in `CoinCapService`, not constants.
+- Screenshot tests run on Android 35. The app builds and targets SDK 37, but running the screenshot tests on 37 needs Java 21, and the project builds with Java 17.
+- Light theme only, with no dark mode.
+
+**2. Choices I would re-think:**
+
+- Kept Gson because it was already in the project. Moshi suits Kotlin better, since Gson can silently put `null` into non-nullable properties. I contained this by making all DTO fields nullable and validating them in the mappers.
+
+**3. Choices that are not an oversight:**
+
+- I chose an XML-to-Compose migration over a fresh Compose-only app with a navigation graph, for the continuity of the project code. The Activity, Fragments and `FragmentManager` navigation stay, and the screens are Compose inside them.
+- Continued with colors.xml instead of introducing Jetpack Compose Color file.
+- `FakeCoinRepository` exists twice, once for unit tests and once for instrumented tests. Sharing one would need extra Gradle test-fixtures setup.
+- The project is a single module with separation of concerns done at the package level (`data`/`domain`/`presentation`/`common`) rather than true Gradle modules, to avoid the extra time cost of module wiring and per-module test setup. For a larger, real-world product I'd modularise based on what's actually shared - e.g. a feature reused across multiple apps in the company would become its own module, and the design system would become its own shared/core module usable across projects.
+- Kept `DateFormatter` and `CurrencyFormatter` in `common`. They started in the data layer for a screen listing all 100 markets, and when I dropped that screen the use case needed them, so `common` is a neutral place that any layer can use without breaking the dependency direction. Formatting is a presentation concern, so the next step would be moving it there with a small UI model.
+
+
+### AI Usage
+I used AI for discussions across project. The parts below were generated entirely by AI prompts:
+- The color palette and design update.
+- `DateFormatter` and `CurrencyFormatter`.
+- `AssetsPagingTest`.
+- Converting the assets list from a manual implementation to Paging 3.
+- The Gradle/SDK upgrade and fixing the resulting compilation errors.
+- `AppToolbar`, `ContentCard`, `ErrorView` and `SymbolAvatar`.
+
