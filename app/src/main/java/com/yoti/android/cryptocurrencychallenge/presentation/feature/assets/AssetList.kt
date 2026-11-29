@@ -27,6 +27,7 @@ import com.yoti.android.cryptocurrencychallenge.R
 import com.yoti.android.cryptocurrencychallenge.domain.feature.assets.model.Asset
 import com.yoti.android.cryptocurrencychallenge.presentation.components.ContentCard
 import com.yoti.android.cryptocurrencychallenge.presentation.components.SymbolAvatar
+import com.yoti.android.cryptocurrencychallenge.presentation.util.PreviewAssets
 import com.yoti.android.cryptocurrencychallenge.presentation.util.asUiText
 
 

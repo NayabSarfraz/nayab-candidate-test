@@ -9,6 +9,7 @@ import com.yoti.android.cryptocurrencychallenge.domain.repository.FakeCoinReposi
 import com.yoti.android.cryptocurrencychallenge.domain.util.AppError
 import com.yoti.android.cryptocurrencychallenge.presentation.util.UiText
 import com.yoti.android.cryptocurrencychallenge.testutil.market
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -86,6 +87,7 @@ class MarketsViewModelTest {
         assertEquals(2, repository.requestedBaseIds.size)
     }
 
+    @OptIn(ExperimentalCoroutinesApi::class)
     @Test
     fun `requests the markets of the base id it was given`() = runTest {
         viewModel(baseId = "ethereum")

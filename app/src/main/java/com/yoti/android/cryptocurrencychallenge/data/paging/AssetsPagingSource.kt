@@ -30,10 +30,10 @@ class AssetsPagingSource(
             } else {
                 LoadResult.Error(errorHandler.handle(response))
             }
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            LoadResult.Error(errorHandler.handle(e))
+        } catch (exception: CancellationException) {
+            throw exception
+        } catch (exception: Exception) {
+            LoadResult.Error(errorHandler.handle(exception))
         }
     }
 }

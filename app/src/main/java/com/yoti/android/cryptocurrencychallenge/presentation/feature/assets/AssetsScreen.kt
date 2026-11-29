@@ -16,6 +16,7 @@ import com.yoti.android.cryptocurrencychallenge.R
 import com.yoti.android.cryptocurrencychallenge.domain.feature.assets.model.Asset
 import com.yoti.android.cryptocurrencychallenge.presentation.components.AppToolbar
 import com.yoti.android.cryptocurrencychallenge.presentation.components.ErrorView
+import com.yoti.android.cryptocurrencychallenge.presentation.util.PreviewAssets
 import com.yoti.android.cryptocurrencychallenge.presentation.util.asUiText
 import kotlinx.coroutines.flow.flowOf
 
@@ -33,11 +34,9 @@ fun AssetsScreen(
             .background(MaterialTheme.colorScheme.background)
     ) {
         AppToolbar(title = stringResource(R.string.assets_title))
-        val refresh = assets.loadState.refresh
-        when {
-            refresh is LoadState.Loading && assets.itemCount == 0 -> AssetsLoadingView()
-
-            refresh is LoadState.Error && assets.itemCount == 0 -> ErrorView(
+        when (val refresh = assets.loadState.refresh) {
+            is LoadState.Loading if assets.itemCount == 0 -> AssetsLoadingView()
+            is LoadState.Error if assets.itemCount == 0 -> ErrorView(
                 message = refresh.error.asUiText(),
                 onRetry = { onAction(AssetsUiAction.Retry) },
                 modifier = Modifier

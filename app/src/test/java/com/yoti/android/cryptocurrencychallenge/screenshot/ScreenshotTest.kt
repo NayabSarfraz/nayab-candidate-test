@@ -13,11 +13,11 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import com.yoti.android.cryptocurrencychallenge.domain.feature.assets.model.Asset
 import com.yoti.android.cryptocurrencychallenge.domain.util.AppError
 import com.yoti.android.cryptocurrencychallenge.presentation.feature.assets.AssetsScreen
-import com.yoti.android.cryptocurrencychallenge.presentation.feature.assets.PreviewAssets
 import com.yoti.android.cryptocurrencychallenge.presentation.feature.market.MarketsScreen
 import com.yoti.android.cryptocurrencychallenge.presentation.feature.market.MarketsUiState
-import com.yoti.android.cryptocurrencychallenge.presentation.feature.market.PreviewMarket
 import com.yoti.android.cryptocurrencychallenge.presentation.theme.AppTheme
+import com.yoti.android.cryptocurrencychallenge.presentation.util.PreviewAssets
+import com.yoti.android.cryptocurrencychallenge.presentation.util.PreviewMarket
 import kotlinx.coroutines.flow.flowOf
 import org.junit.Rule
 import org.junit.Test

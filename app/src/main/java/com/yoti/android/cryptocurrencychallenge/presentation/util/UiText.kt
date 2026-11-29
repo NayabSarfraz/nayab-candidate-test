@@ -5,6 +5,13 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 
+/**
+ * A piece of text that can be created anywhere (for example in a ViewModel) without a Context,
+ * and turned into a string later, where a Context or Composable is available.
+ *
+ * It lets classes without a Context use strings from strings.xml, which also keeps
+ * the text localised, because the string is only resolved at display time.
+ */
 sealed interface UiText {
     data class DynamicString(val value: String) : UiText
     class StringResource(

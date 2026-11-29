@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import com.yoti.android.cryptocurrencychallenge.R
 import com.yoti.android.cryptocurrencychallenge.domain.feature.market.model.Market
 import com.yoti.android.cryptocurrencychallenge.presentation.components.ContentCard
+import com.yoti.android.cryptocurrencychallenge.presentation.util.PreviewMarket
 import com.yoti.android.cryptocurrencychallenge.presentation.util.capitalizeFirst
 
 internal const val StatTileAlpha = 0.4f

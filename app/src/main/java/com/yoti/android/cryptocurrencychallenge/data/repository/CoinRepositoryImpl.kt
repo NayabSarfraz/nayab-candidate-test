@@ -39,10 +39,10 @@ class CoinRepositoryImpl @Inject constructor(
             } else {
                 Result.failure(errorHandler.handle(response))
             }
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            Result.failure(errorHandler.handle(e))
+        } catch (exception: CancellationException) {
+            throw exception
+        } catch (exception: Exception) {
+            Result.failure(errorHandler.handle(exception))
         }
     }
 
