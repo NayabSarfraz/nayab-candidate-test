@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="purple_200">#FFBB86FC</color>
-    <color name="purple_500">#FF6200EE</color>
-    <color name="purple_700">#FF3700B3</color>
-    <color name="teal_200">#FF03DAC5</color>
-    <color name="teal_700">#FF018786</color>
+    <color name="purple_200">#FF1783C1</color>
+    <color name="purple_500">#FF0A3C6E</color>
+    <color name="purple_700">#FF0A3C6E</color>
+    <color name="teal_200">#FF1783C1</color>
+    <color name="teal_700">#FF333333</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="gray_100">#FFF1F3F5</color>
+    <color name="gray_300">#FFDCE3EA</color>
+    <color name="gray_600">#FF6E6E6E</color>
     <!-- "Top market" badge -->
     <color name="gold_container">#FFFFF1C2</color>
     <color name="gold">#FFE8A800</color>

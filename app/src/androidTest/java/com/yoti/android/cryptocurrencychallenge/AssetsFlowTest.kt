@@ -22,7 +22,7 @@ import org.junit.Rule
 import org.junit.Test
 import javax.inject.Inject
 
-/** The whole app against a fake repository: failure, Retry, assets, a market, and back to the list. */
+/** The whole app flow against a fake repository: failure, Retry, assets, a market, and back to the list. */
 @HiltAndroidTest
 class AssetsFlowTest {
 

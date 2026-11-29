@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.yoti.android.cryptocurrencychallenge.presentation.components.SymbolAvatar
+import com.yoti.android.cryptocurrencychallenge.presentation.util.PreviewMarket
 import com.yoti.android.cryptocurrencychallenge.presentation.util.capitalizeFirst
 
 /** The asset these markets belong to, taken from the market itself. */

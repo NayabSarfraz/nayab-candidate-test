@@ -13,7 +13,7 @@ import coil3.compose.AsyncImage
 import coil3.compose.SubcomposeAsyncImage
 import com.yoti.android.cryptocurrencychallenge.common.GENERIC_COIN_ICON_URL
 
-/** Round logo of the coin with this [symbol]; coins without a logo get the generic coin icon. */
+/** Round logo of the coin with this [symbolUrl]; coins without a logo get the generic coin icon. */
 @Composable
 fun SymbolAvatar(
     symbolUrl: String,

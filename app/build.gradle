@@ -1,7 +1,7 @@
 plugins {
     id 'com.android.application'
-    id 'kotlin-android'
-    id 'kotlin-kapt'
+    id 'com.google.devtools.ksp'
+    id 'io.github.takahirom.roborazzi'
     id 'dagger.hilt.android.plugin'
     id 'org.jetbrains.kotlin.plugin.compose'
 }
@@ -18,16 +18,16 @@ if (localPropertiesFile.exists()) {
 }
 android {
     namespace 'com.yoti.android.cryptocurrencychallenge'
-    compileSdk 35
+    compileSdk 37
 
     defaultConfig {
         applicationId "com.yoti.android.cryptocurrencychallenge"
         minSdk 23
-        targetSdk 34
-        versionCode 1
-        versionName "1.0"
+        targetSdk 37
+        versionCode 2
+        versionName "2.0"
         
-        testInstrumentationRunner 'com.yoti.android.data.di.HiltTestRunner'
+        testInstrumentationRunner 'com.yoti.android.cryptocurrencychallenge.data.di.HiltTestRunner'
         buildConfigField 'String', 'COIN_API_KEY', "\"${localProperties.getProperty('COIN_API_KEY', '')}\""
         buildConfigField 'String', 'COIN_API_BASE_URL', "\"${localProperties.getProperty('COIN_API_BASE_URL', '')}\""
     }
@@ -44,18 +44,26 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = '17'
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+            all { test ->
+                def requested = gradle.startParameter.taskNames
+                if (!requested.any { it.toLowerCase().contains('roborazzi') }) {
+                    if (requested.contains('--tests')) {
+                        test.systemProperty 'roborazzi.test.verify', 'true'
+                    } else {
+                        test.exclude '**/screenshot/**'
+                    }
+                }
+            }
+        }
     }
 
     buildFeatures {
         viewBinding = true
         buildConfig = true
         compose = true
-    }
-
-    kapt {
-        correctErrorTypes true
     }
 
     dependencies {
@@ -72,7 +80,7 @@ android {
         implementation 'com.google.android.material:material:1.4.0'
 
         implementation "com.google.dagger:hilt-android:$hilt_version"
-        kapt "com.google.dagger:hilt-compiler:$hilt_version"
+        ksp "com.google.dagger:hilt-compiler:$hilt_version"
         implementation 'androidx.legacy:legacy-support-v4:1.0.0'
 
         implementation 'com.squareup.retrofit2:retrofit:2.9.0'
@@ -92,12 +100,24 @@ android {
         implementation 'androidx.compose.ui:ui-tooling-preview'
         implementation 'androidx.lifecycle:lifecycle-runtime-compose:2.6.2'
 
+        // Paging 3
+        implementation 'androidx.paging:paging-runtime:3.3.5'
+        implementation 'androidx.paging:paging-compose:3.3.5'
+
         // Coil: image loading
         implementation 'io.coil-kt.coil3:coil-compose:3.0.4'
         implementation 'io.coil-kt.coil3:coil-network-okhttp:3.0.4'
 
         testImplementation 'com.squareup.okhttp3:mockwebserver:4.12.0'
         testImplementation 'app.cash.turbine:turbine:1.2.0'
+
+        // Screenshot tests
+        testImplementation "io.github.takahirom.roborazzi:roborazzi:$roborazzi_version"
+        testImplementation "io.github.takahirom.roborazzi:roborazzi-compose:$roborazzi_version"
+        testImplementation 'org.robolectric:robolectric:4.18.1'
+        testImplementation 'androidx.compose.ui:ui-test-junit4'
+        testImplementation 'androidx.test.ext:junit:1.3.0'
+
         testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.9.0'
         debugImplementation 'androidx.compose.ui:ui-tooling'
         debugImplementation 'androidx.compose.ui:ui-test-manifest'
@@ -109,8 +129,11 @@ android {
         androidTestImplementation 'androidx.test.espresso:espresso-core:3.7.0'
 
         androidTestImplementation "com.google.dagger:hilt-android-testing:$hilt_version"
-        kaptAndroidTest "com.google.dagger:hilt-compiler:$hilt_version"
+        kspAndroidTest "com.google.dagger:hilt-compiler:$hilt_version"
 
 
     }
+}
+dependencies {
+    implementation "org.jetbrains.kotlin:kotlin-test:2.0.21"
 }

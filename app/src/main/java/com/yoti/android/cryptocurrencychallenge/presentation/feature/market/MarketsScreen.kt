@@ -14,6 +14,7 @@ import com.yoti.android.cryptocurrencychallenge.R
 import com.yoti.android.cryptocurrencychallenge.domain.util.AppError
 import com.yoti.android.cryptocurrencychallenge.presentation.components.AppToolbar
 import com.yoti.android.cryptocurrencychallenge.presentation.components.ErrorView
+import com.yoti.android.cryptocurrencychallenge.presentation.util.PreviewMarket
 import com.yoti.android.cryptocurrencychallenge.presentation.util.UiText
 import com.yoti.android.cryptocurrencychallenge.presentation.util.asUiText
 

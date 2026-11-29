@@ -18,6 +18,7 @@ class MarketsViewModel @Inject constructor(
     private val getTopMarket: GetTopMarketUseCase
 ) : ViewModel() {
 
+    /** Received from fragment arguments */
     private val baseId: String = checkNotNull(savedStateHandle.get<String>(MarketsArgs.BASE_ID)) {
         "Missing fragment argument: " + MarketsArgs.BASE_ID
     }
